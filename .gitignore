@@ -1,0 +1,14 @@
+# Lean / Lake build cache and fetched packages
+.lake/
+build/
+
+# Compiled binaries and temporary verification artifacts
+verification/verify_u16
+*.o
+*.out
+*.exe
+
+# Python and OS artifacts
+__pycache__/
+*.pyc
+.DS_Store

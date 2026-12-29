@@ -1,0 +1,23 @@
+{
+  "title": "Four Infinite Prime-Power Permutation Array Families, Eight New Finite World Records, and a 1-Swap Obstruction Theorem Formalized in Lean 4",
+  "upload_type": "dataset",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Lyle, Wayde",
+      "affiliation": "Independent (Isle of Man)"
+    }
+  ],
+  "description": "Machine-checked Lean 4.36.0 + Mathlib formalization of four general infinite prime-power permutation array lower-bound families at minimum Hamming distance n - 1 across all characteristics (char = 2, 3, >= 5) with zero unproved finite exceptions: M(q^2 + 2, q^2 + 1) >= q(q^2 - 1) + 12 for every prime power q >= 13, M(q^2 + 3, q^2 + 2) >= q(q^2 - 1) + 9 for q >= 11, M(q^2 + 3, q^2 + 2) >= q(q^2 - 1) + 13 for q >= 16, and M(q^2 + 4, q^2 + 3) >= q(q^2 - 1) + 13 for q >= 17. Includes eight formally proved finite world-record theorems with archived binary .u16 witnesses (50,549 rows, 218,453,437 unordered pairs exhaustively verified with zero violations via standalone C++20 verifier verification/verify_u16.cpp) and the formalized 1-swap Frame-extension obstruction theorem PA.Obstruction.frameCap yielding sharp 1-swap Frame ceilings pairCap <= 12 (r = 2) and tripleCap <= 13 (r = 3). Supersedes prior baseline waydelyle/permutation-array-records (v1.0.0, DOI 10.5281/zenodo.25762149) on n in {124, 172, 259, 292, 364, 532} and improves upon Bereg, Miah, and Islam (arXiv:2612.06826v1, Table 1) and tomato414941/truth-mines.",
+  "keywords": [
+    "permutation arrays",
+    "Hamming distance",
+    "Lean 4",
+    "Mathlib",
+    "formal verification",
+    "finite fields",
+    "prime powers",
+    "combinatorics",
+    "coding theory"
+  ]
+}
