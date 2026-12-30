@@ -1,0 +1,27 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "PermArrays",
+  "theorem_names": [
+    "M_q_sq_plus_2_field",
+    "M_q_sq_plus_2_prime_pow",
+    "M_q_sq_plus_3_plus_9_field",
+    "M_q_sq_plus_3_plus_9_prime_pow",
+    "M_q_sq_plus_3_plus_13_field",
+    "M_q_sq_plus_3_plus_13_prime_pow",
+    "M_q_sq_plus_4_plus_13_field",
+    "M_q_sq_plus_4_plus_13_prime_pow",
+    "M_124_ge_1331",
+    "M_172_ge_2196",
+    "M_259_ge_4093",
+    "M_292_ge_4909",
+    "M_364_ge_6853",
+    "M_365_ge_6853",
+    "M_532_ge_12157",
+    "M_533_ge_12157",
+    "PA.Obstruction.incidence",
+    "PA.Obstruction.pairCap",
+    "PA.Obstruction.tripleCap"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

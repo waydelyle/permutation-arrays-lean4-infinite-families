@@ -1,0 +1,250 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Permutation Arrays at Distance n - 1: Four Infinite Prime-Power Families, Eight Finite World Records, and a 1-Swap Obstruction Theorem"
+  description: >-
+    Machine-checked Lean 4.36.0 + Mathlib formalization of four general
+    infinite prime-power permutation array lower-bound families at minimum
+    Hamming distance n - 1 across all characteristics (char = 2, 3, >= 5) with
+    zero unproved finite exceptions: M(q^2 + 2, q^2 + 1) >= q(q^2 - 1) + 12
+    for every prime power q >= 13; M(q^2 + 3, q^2 + 2) >= q(q^2 - 1) + 9 for
+    every prime power q >= 11; M(q^2 + 3, q^2 + 2) >= q(q^2 - 1) + 13 for
+    every prime power q >= 16; and M(q^2 + 4, q^2 + 3) >= q(q^2 - 1) + 13 for
+    every prime power q >= 17. Also proves eight finite world-record lower
+    bounds (n in {124, 172, 259, 292, 364, 365, 532, 533}, backed by
+    exhaustively verified binary .u16 witnesses totaling 50,549 rows and
+    218,453,437 unordered pairs) and the combinatorial incidence obstruction
+    theorems (PA.Obstruction.incidence, pairCap <= 12, tripleCap <= 13)
+    underlying the sharp 1-swap Frame-extension ceilings. The core predicate
+    HasArray matches TruthMines.Results.PermutationArrays.HasArray
+    definitionally.
+  authors:
+    - "Wayde Lyle"
+  license: "MIT"
+  responsible_maintainers:
+    - "Wayde Lyle"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05A05", "94B60", "94B65"]
+
+sources:
+  - title: "Four Infinite Prime-Power Permutation Array Families, Eight New Finite World Records, and a 1-Swap Obstruction Theorem Formalized in Lean 4"
+    authors:
+      - "Wayde Lyle"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      Original Lean 4.36.0 + Mathlib formalization and algebraic construction
+      establishing the four infinite prime-power families across all
+      characteristics via degree-3 characteristic-free rational families
+      (R3_OPT for q >= 61 and R4_OPT for q >= 55), cyclic-generator secant
+      families, ZMod p tables, and AdjoinRoot finite-field certificates,
+      together with eight new finite world records and the 1-swap incidence
+      obstruction theorems.
+  - title: "New Lower Bounds on Permutation Arrays"
+    authors:
+      - "Sergey Bereg"
+      - "Mohammad Miah"
+      - "Md. Shafiul Islam"
+    id: "https://arxiv.org/abs/2612.06826"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Published benchmark table (arXiv:2612.06826v1, Dec 4, 2026, Table 1)
+      against which the eight finite world records in PermArrays/Records.lean
+      and witnesses/ are compared.
+  - title: "Permutation Array Records (Prior Baseline v1.0.0)"
+    authors:
+      - "Wayde Lyle"
+    id: "https://doi.org/10.5281/zenodo.25762149"
+    location: "https://github.com/waydelyle/permutation-array-records"
+    type: "other"
+    relationship: "other"
+    note: >-
+      Prior baseline repository by the same author. This formalization
+      supersedes v1.0.0 on all six r = 3 lengths n in {124, 172, 259, 292,
+      364, 532} (pushing +9 to +11, +12, and +13) and formally proves the
+      r = 2 (+12) and r = 3 (+9) infinite bounds in Lean 4.36.0.
+
+related_formalizations:
+  - id: "https://github.com/tomato414941/truth-mines/tree/ee7d55d04a"
+    relationship: "independent"
+    note: >-
+      The core definition HasArray in Challenge.lean and PermArrays/Defs.lean
+      is definitionally equal (rfl) to
+      TruthMines.Results.PermutationArrays.HasArray. The +12 and +13 infinite
+      families strictly improve upon its +6 (r = 2, 3) and +12 (r = 4) bounds.
+  - id: "https://github.com/waydelyle/permutation-array-records"
+    relationship: "builds-on"
+    note: >-
+      Prior archive by the same author (v1.0.0, DOI 10.5281/zenodo.25762149)
+      superseded on all six r = 3 benchmark lengths and extended with complete
+      Lean 4.36.0 proofs of all four infinite families.
+
+status:
+  scope: >-
+    Proves all four infinite prime-power permutation array lower-bound
+    families (in both Field and IsPrimePow forms across all characteristics,
+    zero unproved finite exceptions), all eight finite world-record lower
+    bounds (n in {124, 172, 259, 292, 364, 365, 532, 533}), and the
+    combinatorial incidence obstruction bounds (PA.Obstruction.incidence,
+    pairCap <= 12, tripleCap <= 13). PermArrays/Obstruction.lean additionally
+    proves PA.Obstruction.frameCap specializing incidence to 1-swap
+    Frame.exchange recovered rows; this bounds 1-swap Frame extensions using
+    distinct zero-translation blocks and does not bound arbitrary permutation
+    arrays or multi-swap rows. PA.Obstruction.mixedPair and mixedTriple are
+    standalone arithmetic corollaries not bridged to PA.Frame and are not
+    included in comparator.json.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["LLM coding and reasoning agents (Claude and Gemini families)"]
+      framework: "T3 Code / local agent orchestration"
+      tool_setup: >-
+        AI-assisted algebraic search and threshold reduction (rational
+        parameterizations R3_OPT and R4_OPT, finite-field conflict-graph
+        certificates over ZMod p and AdjoinRoot f), Lean 4.36.0 proof
+        engineering, and C++20 exhaustive witness verification tooling, all
+        under human direction and audit.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local macOS workstation (Apple Silicon)"
+      prompting_notes: >-
+        Iterative algebraic re-parameterization to collapse characteristic-free
+        polynomial thresholds from q >= 993 / 441 down to q >= 61 / 55, finite
+        case closure without native_decide, and Lean 4 kernel-checked
+        formalization using standard axioms only.
+    - method: "manual"
+      models: []
+      framework: "n/a"
+      tool_setup: >-
+        Human problem selection, mathematical direction, benchmark comparison
+        against Bereg-Miah-Islam Table 1 and prior archives, obstruction scope
+        audit, statement audit against truth-mines HasArray, and release
+        review.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local macOS workstation (Apple Silicon)"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    Human-directed, AI-assisted mathematical discovery and formalization by
+    Wayde Lyle. Every formal theorem is mechanically checked by Lean 4.36.0
+    (zero sorry, zero native_decide, standard axioms only), and all 8 archived
+    finite witnesses are exhaustively verified by standalone C++20 tooling
+    (218,453,437 unordered pairs, 0 violations).
+
+fidelity:
+  divergences: >-
+    None on HasArray: Challenge.lean and PermArrays/Defs.lean match
+    TruthMines.Results.PermutationArrays.HasArray definitionally. The
+    obstruction theorems (PA.Obstruction.incidence, pairCap, tripleCap, and
+    the internal specialization PA.Obstruction.frameCap) apply specifically to
+    the 1-swap incidence / Frame.exchange model and do not assert upper bounds
+    on arbitrary permutation arrays M(n, n - 1).
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Wayde Lyle"
+  notes: >-
+    Self-assessed before Palomar submission. Verified locally on Lean 4.36.0 +
+    Mathlib v4.36.0 via lake --wfail build, lake build Challenge, lake
+    comparator with independent kernels (con-ron and nanoda_bin),
+    leanchecker -v across all proof modules, #print axioms audit on every
+    compared theorem, standalone C++20 exhaustive pair verification on all 8
+    archived .u16 witnesses, and PalomarSubmission metadata and source
+    requirement checks. No external peer review has been conducted.
+
+alignment:
+  namespace: ""
+  statements:
+    - source: "Infinite prime-power family M(q^2 + 2, q^2 + 1) >= q(q^2 - 1) + 12 for q >= 13 (finite-field form)"
+      lean: "M_q_sq_plus_2_field"
+      module: "PermArrays"
+      status: "proved"
+    - source: "Infinite prime-power family M(q^2 + 2, q^2 + 1) >= q(q^2 - 1) + 12 for q >= 13 (IsPrimePow form)"
+      lean: "M_q_sq_plus_2_prime_pow"
+      module: "PermArrays"
+      status: "proved"
+    - source: "Infinite prime-power family M(q^2 + 3, q^2 + 2) >= q(q^2 - 1) + 9 for q >= 11 (finite-field form)"
+      lean: "M_q_sq_plus_3_plus_9_field"
+      module: "PermArrays"
+      status: "proved"
+    - source: "Infinite prime-power family M(q^2 + 3, q^2 + 2) >= q(q^2 - 1) + 9 for q >= 11 (IsPrimePow form)"
+      lean: "M_q_sq_plus_3_plus_9_prime_pow"
+      module: "PermArrays"
+      status: "proved"
+    - source: "Infinite prime-power family M(q^2 + 3, q^2 + 2) >= q(q^2 - 1) + 13 for q >= 16 (finite-field form)"
+      lean: "M_q_sq_plus_3_plus_13_field"
+      module: "PermArrays"
+      status: "proved"
+    - source: "Infinite prime-power family M(q^2 + 3, q^2 + 2) >= q(q^2 - 1) + 13 for q >= 16 (IsPrimePow form)"
+      lean: "M_q_sq_plus_3_plus_13_prime_pow"
+      module: "PermArrays"
+      status: "proved"
+    - source: "Infinite prime-power family M(q^2 + 4, q^2 + 3) >= q(q^2 - 1) + 13 for q >= 17 (finite-field form)"
+      lean: "M_q_sq_plus_4_plus_13_field"
+      module: "PermArrays"
+      status: "proved"
+    - source: "Infinite prime-power family M(q^2 + 4, q^2 + 3) >= q(q^2 - 1) + 13 for q >= 17 (IsPrimePow form)"
+      lean: "M_q_sq_plus_4_plus_13_prime_pow"
+      module: "PermArrays"
+      status: "proved"
+    - source: "Finite world record M(124, 123) >= 1331"
+      lean: "M_124_ge_1331"
+      module: "PermArrays"
+      status: "proved"
+    - source: "Finite world record M(172, 171) >= 2196"
+      lean: "M_172_ge_2196"
+      module: "PermArrays"
+      status: "proved"
+    - source: "Finite world record M(259, 258) >= 4093"
+      lean: "M_259_ge_4093"
+      module: "PermArrays"
+      status: "proved"
+    - source: "Finite world record M(292, 291) >= 4909"
+      lean: "M_292_ge_4909"
+      module: "PermArrays"
+      status: "proved"
+    - source: "Finite world record M(364, 363) >= 6853"
+      lean: "M_364_ge_6853"
+      module: "PermArrays"
+      status: "proved"
+    - source: "Finite world record M(365, 364) >= 6853"
+      lean: "M_365_ge_6853"
+      module: "PermArrays"
+      status: "proved"
+    - source: "Finite world record M(532, 531) >= 12157"
+      lean: "M_532_ge_12157"
+      module: "PermArrays"
+      status: "proved"
+    - source: "Finite world record M(533, 532) >= 12157"
+      lean: "M_533_ge_12157"
+      module: "PermArrays"
+      status: "proved"
+    - source: "General 1-swap combinatorial incidence obstruction bound |I| * (r - 1) <= 3 * r^2"
+      lean: "PA.Obstruction.incidence"
+      module: "PermArrays"
+      status: "proved"
+    - source: "Sharp r = 2 combinatorial incidence ceiling |I| <= 12"
+      lean: "PA.Obstruction.pairCap"
+      module: "PermArrays"
+      status: "proved"
+    - source: "Sharp r = 3 combinatorial incidence ceiling |I| <= 13"
+      lean: "PA.Obstruction.tripleCap"
+      module: "PermArrays"
+      status: "proved"
+
+acknowledgements: >-
+  Mathlib4 (v4.36.0), Lean 4 (v4.36.0), Sergey Bereg, Mohammad Miah, and Md.
+  Shafiul Islam (arXiv:2612.06826v1 benchmark table), and
+  tomato414941/truth-mines (HasArray definition convention).

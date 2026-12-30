@@ -8,3 +8,8 @@ rev = "v4.36.0"
 
 [[lean_lib]]
 name = "PermArrays"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
